@@ -15,7 +15,6 @@
     nixpkgs,
     flake-utils,
     rust-overlay,
-    # bevy-cli,
     ...
   }:
     flake-utils.lib.eachDefaultSystem
@@ -37,7 +36,7 @@
           wayland
         ];
         libPath = pkgs.lib.makeLibraryPath libs;
-        rustToolchain = pkgs.pkgsBuildHost.rust-bin.default;
+        rustToolchain = pkgs.pkgsBuildHost.rust-bin.stable.latest.default;
       in
         with pkgs; {
           devShells.default = mkShell {

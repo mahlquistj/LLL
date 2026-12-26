@@ -1,0 +1,3 @@
+[workspace]
+members = ["tcp", "tcp/test_client"]
+resolver = "3"
